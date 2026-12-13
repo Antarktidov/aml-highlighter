@@ -21,11 +21,15 @@
         "editor.matchBrackets": "never"
       }
     },
-    "languages": [
+      "languages": [
       {
         "id": "aml",
         "aliases": ["AML", "aml"],
-        "extensions": [".aml"]
+        "extensions": [".aml"],
+        "icon": {
+          "light": "./icons/icon.svg",
+          "dark": "./icons/icon.svg"
+        }
       }
     ],
     "commands": [
@@ -65,6 +69,7 @@
       }
     }
   },
+  "icon": "icons/icon.png",
   "scripts": {
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
