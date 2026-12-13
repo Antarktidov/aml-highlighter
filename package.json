@@ -1,0 +1,90 @@
+{
+  "name": "aml-highlighter",
+  "displayName": "aml-highlighter",
+  "description": "highlighter for aml",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.146.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:aml"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configurationDefaults": {
+      "[aml]": {
+        "editor.language.colorizedBracketPairs": [],
+        "editor.bracketPairColorization.enabled": false,
+        "editor.matchBrackets": "never"
+      }
+    },
+    "languages": [
+      {
+        "id": "aml",
+        "aliases": ["AML", "aml"],
+        "extensions": [".aml"]
+      }
+    ],
+    "commands": [
+      {
+        "command": "amlHighlighter.toggle",
+        "title": "AML Highlighter: Toggle Highlighting"
+      }
+    ],
+    "configuration": {
+      "title": "AML Highlighter",
+      "properties": {
+        "amlHighlighter.textColor": {
+          "type": "string",
+          "default": "#a855f7",
+          "description": "Цвет текста подсветки"
+        },
+        "amlHighlighter.braceColor": {
+          "type": "string",
+          "default": "#a855f7",
+          "description": "Цвет текста для {{...}}"
+        },
+        "amlHighlighter.bracketColor": {
+          "type": "string",
+          "default": "#ec4899",
+          "description": "Цвет текста для [[...]]"
+        },
+        "amlHighlighter.headerEqColor": {
+        "type": "string",
+        "default": "#3b82f6",
+        "description": "Цвет знаков = в заголовках"
+        },
+        "amlHighlighter.languages": {
+          "type": "array",
+          "default": ["aml"],
+          "description": "Языки, в которых работает подсветка"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.146.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "typescript-eslint": "^8.61.1",
+    "eslint": "^10.5.0",
+    "typescript": "^6.0.3",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  }
+}
