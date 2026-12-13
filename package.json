@@ -65,7 +65,18 @@
       }
     }
   },
-  "icon": "images/icon.png",
+  "icon": "icons/icon.png",
+  "languages": [
+      {
+        "id": "aml",
+        "aliases": ["AML", "aml"],
+        "extensions": [".aml"],
+        "icon": {
+          "light": "./icons/icon.svg",
+          "dark": "./icons/icon.svg"
+        }
+      }
+    ],
   "scripts": {
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
